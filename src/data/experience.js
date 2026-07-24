@@ -2,6 +2,20 @@
 // Descriptions sourced from public/resume.pdf. Add new roles here.
 export const EXPERIENCE = [
   {
+    slug: 'behaviorai',
+    company: 'BehaviorAI',
+    role: 'Software Engineer Intern',
+    period: 'Jul 2026 – Aug 2026',
+    type: 'Stealth Startup',
+    location: 'Remote',
+    logo: '/logos/behaviorai.jpg',
+    logo3d: 'behaviorai',
+    initials: 'BA',
+    current: false,
+    summary: 'Stealth Startup',
+    bullets: [],
+  },
+  {
     slug: 'divertica',
     company: 'Divertica Inc.',
     role: 'Computer Vision Intern',
