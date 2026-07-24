@@ -274,6 +274,43 @@ function buildPhysicalIDE() {
   return centerGeos(geos)
 }
 
+// ── BehaviorAI: "BehaviorAI" wordmark (traced SVG) ───────────────────────────
+// The trace captured the ten letterforms but dropped the brand's tittle over the
+// "i" (it's a teal dot in the source art). We add it back as a solid disk so the
+// word reads correctly; everything renders in one matte color like the others.
+const BEHAVIORAI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<g transform="translate(0,200) scale(0.1,-0.1)" fill="#000000" stroke="none">
+<path d="M240 1005 c0 -96 3 -115 15 -115 11 0 15 12 15 50 l0 50 34 0 c46 0 66 -9 66 -29 0 -24 -20 -41 -47 -41 -14 0 -23 -6 -23 -16 0 -28 69 -14 94 19 20 27 20 29 3 58 -12 22 -14 35 -7 49 29 54 -7 90 -90 90 l-60 0 0 -115z m118 53 c3 -22 -2 -29 -22 -34 -44 -11 -61 -2 -64 34 l-3 33 43 -3 c38 -3 43 -6 46 -30z"/>
+<path d="M620 1005 c0 -96 3 -115 15 -115 11 0 15 13 15 54 0 36 5 60 16 70 18 19 20 19 45 6 15 -9 19 -22 19 -70 0 -53 2 -60 20 -60 17 0 20 7 20 49 0 64 -14 99 -45 113 -19 8 -31 8 -50 0 -24 -11 -25 -11 -25 28 0 29 -4 40 -15 40 -12 0 -15 -19 -15 -115z"/>
+<path d="M1535 1010 c-30 -60 -55 -112 -55 -115 0 -17 39 -1 48 20 10 22 18 25 67 25 49 0 57 -3 67 -25 7 -16 19 -25 35 -25 22 0 21 4 -34 115 -32 63 -61 115 -65 115 -4 0 -33 -49 -63 -110z m86 0 l18 -40 -44 0 -45 0 22 45 c12 24 24 42 26 40 3 -3 13 -23 23 -45z"/>
+<path d="M1730 1005 c0 -96 3 -115 15 -115 12 0 15 19 15 115 0 96 -3 115 -15 115 -12 0 -15 -19 -15 -115z"/>
+<path d="M475 1048 c-52 -30 -61 -93 -20 -134 21 -21 33 -25 77 -22 67 4 79 28 14 28 -67 0 -105 42 -73 82 19 24 43 28 67 11 17 -12 21 -22 16 -45 -5 -24 -3 -29 12 -26 12 2 18 14 20 39 3 30 -2 41 -24 58 -30 23 -59 26 -89 9z"/>
+<path d="M835 1048 c-51 -29 -61 -93 -20 -133 28 -29 85 -35 85 -10 0 9 -9 15 -25 15 -52 0 -70 81 -22 99 50 18 77 -14 77 -90 0 -28 4 -39 15 -39 18 0 21 86 4 123 -19 41 -74 58 -114 35z"/>
+<path d="M1244 1036 c-60 -51 -21 -146 58 -146 72 0 108 63 73 129 -24 48 -86 56 -131 17z m87 -16 c13 -7 19 -21 19 -45 0 -50 -50 -73 -84 -39 -31 30 -10 94 30 94 9 0 24 -5 35 -10z"/>
+<path d="M976 1028 c11 -38 64 -138 72 -138 7 0 82 142 82 155 0 3 -8 5 -18 5 -12 0 -26 -17 -41 -52 l-23 -53 -24 53 c-14 31 -30 52 -39 52 -12 0 -15 -6 -9 -22z"/>
+<path d="M1160 970 c0 -64 3 -80 15 -80 12 0 15 16 15 80 0 64 -3 80 -15 80 -12 0 -15 -16 -15 -80z"/>
+<path d="M1429 1034 c-7 -9 -15 -45 -17 -80 -4 -60 -3 -64 17 -64 19 0 21 6 21 60 0 55 2 61 25 70 14 5 25 14 25 20 0 16 -56 12 -71 -6z"/>
+<circle cx="1175" cy="1095" r="22"/>
+</g></svg>`
+
+function buildBehaviorAI() {
+  const loader = new SVGLoader()
+  const data = loader.parse(BEHAVIORAI_SVG)
+  const shapes = []
+  data.paths.forEach(p => SVGLoader.createShapes(p).forEach(s => shapes.push(s)))
+  // Wide, short wordmark → base depth/bevel on HEIGHT (not width) so it stays
+  // legible while spinning rather than turning into a deep slab.
+  const box2 = new THREE.Box2()
+  shapes.forEach(s => s.getPoints(6).forEach(pt => box2.expandByPoint(pt)))
+  const h = Math.max(1, box2.max.y - box2.min.y)
+  const settings = {
+    depth: h * 0.7, bevelEnabled: true,
+    bevelThickness: h * 0.06, bevelSize: h * 0.05, bevelSegments: 8, curveSegments: 48,
+  }
+  const geos = shapes.map(s => new THREE.ExtrudeGeometry(s, settings))
+  return centerGeos(geos)
+}
+
 // ── AgentFirewall: the shield, solid (background + middle bar ignored) ───────
 const AGENTFIREWALL_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
 <path d="M334,232 H690 Q724,232 724,268 C724,472 690,612 552,742 Q512,780 472,742 C334,612 300,472 300,268 Q300,232 334,232 Z"/>
@@ -351,6 +388,7 @@ const MATTE = { metalness: 0.0, roughness: 0.55, clearcoat: 0.35, clearcoatRough
 const LOGOS = {
   grit:      { build: buildGrit,      fill: 0.9,  frame: 'radius', flipX: true,  startY: -0.4, autoSpeed: 0.008 },
   divertica: { build: buildDivertica, fill: 1.06, frame: 'box',    flipX: false, startY: -0.3, autoSpeed: 0.006 },
+  behaviorai: { build: buildBehaviorAI, fill: 1.06, frame: 'box',   flipX: true,  startY: -0.3, autoSpeed: 0.006 },
   umn:       { build: buildUMN,       fill: 0.95, frame: 'box',    flipX: true,  startY: -0.3, autoSpeed: 0.007 },
   columbia:  { build: buildColumbia,  fill: 1.12, frame: 'box',    flipX: true,  startY: -0.3, autoSpeed: 0.007 },
   quorum:    { build: buildQuorum,    fill: 1.09, frame: 'box',    flipX: true,  startY: -0.3, autoSpeed: 0.007, color: 0xf4f4f4 },
