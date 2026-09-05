@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Github, Linkedin, ArrowUpRight } from 'lucide-react'
-import PhotoCarousel from './PhotoCarousel'
+import Portrait from './Portrait'
 
 const rise = (delay = 0) => ({
   initial: { opacity: 0, y: 18 },
@@ -27,18 +27,13 @@ export default function Hero() {
             </motion.h1>
 
             <motion.p {...rise(0.2)} className="mt-5 text-lg sm:text-xl text-ink-soft max-w-measure leading-relaxed">
-              AI-focused Computer Science student building machine-learning systems at the
-              intersection of <span className="text-ink italic font-serif">research</span> and{' '}
-              <span className="text-ink italic font-serif">engineering</span>.
+              CS graduate (degree completed in two years) now pursuing an MS in AI at Columbia,
+              building machine-learning systems that bridge{' '}
+              <span className="text-ink italic font-serif">research</span> and{' '}
+              <span className="text-ink italic font-serif">production engineering</span>.
             </motion.p>
 
-            <motion.p {...rise(0.28)} className="mt-5 max-w-measure text-[0.95rem] leading-relaxed text-ink-soft border-l border-ink/25 pl-4">
-              I build production computer-vision and ML systems (YOLO, OCR, ~630K classes) and
-              award-winning hackathon projects — and write the fundamentals from scratch to really
-              understand them. Finished a CS degree in two years, attending Columbia for an MS in AI.
-            </motion.p>
-
-            <motion.div {...rise(0.36)} className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div {...rise(0.28)} className="mt-8 flex flex-wrap items-center gap-3">
               <Link to="/projects" className="btn-base btn-primary px-6 py-3 text-sm">
                 See my work
               </Link>
@@ -53,7 +48,7 @@ export default function Hero() {
               </a>
             </motion.div>
 
-            <motion.div {...rise(0.44)} className="mt-7 flex items-center gap-4 text-ink-soft">
+            <motion.div {...rise(0.36)} className="mt-7 flex items-center gap-4 text-ink-soft">
               <a
                 href="https://github.com/adilarya"
                 target="_blank"
@@ -76,7 +71,7 @@ export default function Hero() {
           </div>
 
           <div className="order-first lg:order-last">
-            <PhotoCarousel />
+            <Portrait />
           </div>
         </div>
       </div>

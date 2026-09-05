@@ -5,9 +5,9 @@ import { Menu, X } from 'lucide-react'
 import ContactModal from './ContactModal'
 
 const navLinks = [
-  { label: 'Projects & Research', to: '/projects' },
-  { label: 'Experience',          to: '/experience' },
-  { label: 'Education',           to: '/education' },
+  { label: 'Engineering', to: '/projects' },
+  { label: 'Experience',  to: '/experience' },
+  { label: 'Education',   to: '/education' },
 ]
 
 // Warm the Three.js chunk when the user hovers/focuses the Experience link, so
@@ -15,13 +15,14 @@ const navLinks = [
 const prefetchLogo3D = () => { import('./Logo3D') }
 
 export default function Navbar() {
-  const [scrolled, setScrolled]       = useState(false)
+  const [scrolled, setScrolled]       = useState(() => window.scrollY > 20)
   const [menuOpen, setMenuOpen]       = useState(false)
   const [contactOpen, setContactOpen] = useState(false)
   const { pathname } = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
+    onScroll() // resync for a deep link that loads already scrolled
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -37,7 +38,7 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: 'easeOut' }}
         data-fixed-bar
         className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-          scrolled || pathname !== '/'
+          scrolled
             ? 'border-b border-line supports-[backdrop-filter]:bg-white/80 supports-[backdrop-filter]:backdrop-blur-md bg-white'
             : 'bg-transparent'
         }`}

@@ -4,9 +4,9 @@ export const EDUCATION = [
   {
     slug: 'columbia',
     school: 'Columbia University',
-    degree: 'MS in Artificial Intelligence, Concentration in Robotics & Perception',
+    degree: 'MS in Artificial Intelligence, Concentration in AI and Advanced Computing',
     concentration: null,
-    period: 'Sep 2026 – Dec 2028',
+    period: 'Sep 2026 – Present',
     status: 'Incoming',
     location: 'New York, NY',
     logo: '/logos/columbia.jpg',
@@ -16,7 +16,7 @@ export const EDUCATION = [
     honors: [],
     coursework: [],
     description:
-      'Incoming graduate student at Columbia Engineering, concentrating in robotics and perception within the AI program.',
+      'Incoming graduate student at Columbia Engineering, concentrating in AI and advanced computing within the AI program.',
   },
   {
     slug: 'university-of-minnesota',
