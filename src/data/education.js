@@ -1,5 +1,4 @@
-// Shared education data — used by the list and the popup. Sourced from
-// public/resume.pdf.
+// Shared education data — used by the list and the popup.
 export const EDUCATION = [
   {
     slug: 'columbia',

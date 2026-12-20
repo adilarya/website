@@ -1,5 +1,5 @@
 // Shared experience data — used by the list page (/experience) and the popup.
-// Descriptions sourced from public/resume.pdf. Add new roles here.
+// Add new roles here.
 export const EXPERIENCE = [
   {
     slug: 'behaviorai',
