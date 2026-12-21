@@ -175,12 +175,12 @@ export default function Projects() {
 
             <motion.div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg bg-white border border-ink/15 rounded-[2px] shadow-[0_30px_80px_-30px_rgba(20,20,20,0.5)] p-6 sm:p-8"
+              className="relative w-full max-w-lg bg-white border border-ink/15 rounded-3xl shadow-[0_30px_80px_-30px_rgba(20,20,20,0.5)] p-6 sm:p-8"
             >
               <button
                 onClick={() => setSelected(null)}
                 aria-label="Close"
-                className="absolute top-4 right-4 p-1.5 rounded-[2px] text-ink-muted hover:text-ink hover:bg-ink/5 transition-colors z-10"
+                className="absolute top-4 right-4 p-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-ink/5 transition-colors z-10"
               >
                 <X size={18} />
               </button>
