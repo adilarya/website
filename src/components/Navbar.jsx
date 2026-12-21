@@ -70,7 +70,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setContactOpen(true)}
-              className="btn-base btn-primary hidden md:inline-flex px-4 py-2 text-sm whitespace-nowrap"
+              className="btn-base btn-primary rounded-full hidden md:inline-flex px-5 py-2 text-sm whitespace-nowrap"
             >
               Get in touch
             </button>
@@ -106,7 +106,7 @@ export default function Navbar() {
               ))}
               <button
                 onClick={() => { setMenuOpen(false); setContactOpen(true) }}
-                className="btn-base btn-primary mt-2 justify-center px-4 py-3 text-sm"
+                className="btn-base btn-primary rounded-full mt-2 justify-center px-4 py-3 text-sm"
               >
                 Get in touch
               </button>

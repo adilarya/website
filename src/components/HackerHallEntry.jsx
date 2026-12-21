@@ -11,7 +11,7 @@ export default function HackerHallEntry({ onEnter }) {
         type="button"
         onClick={onEnter}
         aria-label="Enter the Terminal"
-        className="group inline-flex items-center gap-2 rounded-[2px] bg-[#0a0a0c] px-4 py-2.5
+        className="group inline-flex items-center gap-2 rounded-full bg-[#0a0a0c] px-5 py-2.5
                    shadow-[0_10px_24px_-14px_rgba(20,20,20,0.9)]
                    transition-[background-color,transform,box-shadow] duration-200
                    hover:bg-[#1c1c22] hover:-translate-y-0.5

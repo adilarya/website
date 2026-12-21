@@ -26,8 +26,8 @@ export default function Hero() {
               systems and training models from scratch.
             </motion.p>
 
-            <motion.div {...rise(0.28)} className="mt-8 flex flex-wrap items-center gap-3">
-              <Link to="/projects" className="btn-base btn-primary px-6 py-3 text-sm">
+            <motion.div {...rise(0.28)} className="mt-7 flex flex-wrap items-center gap-3">
+              <Link to="/projects" className="btn-base btn-primary rounded-full px-7 py-3 text-sm">
                 See my work
               </Link>
             </motion.div>
