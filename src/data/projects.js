@@ -25,8 +25,10 @@ export const PAPERS = [
     abstract:
       'A from-scratch reimplementation of Spotify’s Basic Pitch (ICASSP 2022), a tiny network that turns recordings of any instrument into notes, trained on guitar, piano and multi-instrument data. It matches or beats the paper’s frame accuracy on all three test sets, but falls short on note accuracy for guitar and piano. Along the way I found that the onset loss described in the paper differs from the released code’s default: used as written, it makes the model fire far too many notes, and the plain loss raises note F-scores by 0.20 to 0.32.',
     tags: ['TensorFlow', 'Keras', 'Audio', 'Music Transcription'],
-    // The repo is private, so there is nothing to link yet.
-    links: null,
+    links: {
+      github: 'https://github.com/adilarya/basic-pitch-from-scratch',
+      pdf: 'https://github.com/adilarya/basic-pitch-from-scratch/blob/main/E4040.2026Fall.AAAA.report.aa6110.pdf',
+    },
   },
 ]
 
