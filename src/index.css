@@ -118,7 +118,30 @@
   }
   .sheet-close:hover { background: #dcdce1; color: #1d1d1f; }
 
-  /* Segmented tabs in the nav (same control as the internship dashboard) */
+  /* Nav bar, matching the internship dashboard: frosted bar, segmented tabs,
+     black pill button. */
+  .nav-bar {
+    background: rgba(245, 245, 247, 0.9);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: #1d1d1f;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s, transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .nav-pill:hover { background: #000000; }
+  .nav-pill:active { transform: scale(0.94); }
+
   .tabs {
     position: relative;
     display: grid;

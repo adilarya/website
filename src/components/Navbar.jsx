@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import ContactModal from './ContactModal'
 
 const navLinks = [
@@ -58,46 +57,29 @@ function Tabs({ pathname }) {
 }
 
 export default function Navbar() {
-  const [scrolled, setScrolled]       = useState(() => window.scrollY > 20)
   const [contactOpen, setContactOpen] = useState(false)
   const { pathname } = useLocation()
 
-  // The bar blends into the page at the top and only frosts over once scrolled.
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    onScroll() // resync for a deep link that loads already scrolled
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
     <>
-      <motion.nav
-        initial={{ y: -60, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        data-fixed-bar
-        className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300 ${
-          scrolled
-            ? 'border-line bg-paper supports-[backdrop-filter]:bg-paper/90 supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-[1.8]'
-            : 'border-transparent bg-transparent'
-        }`}
-      >
-        <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2.5 px-6 py-2.5 md:grid-cols-[1fr_auto_1fr]">
+      {/* Same tint as the page and no border, so it is invisible at the top and
+          only shows as frosted glass once content scrolls under it. */}
+      <nav data-fixed-bar className="nav-bar fixed top-0 left-0 right-0 z-50">
+        <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto] items-center gap-3 px-6 py-2.5 md:py-3 md:grid-cols-[1fr_auto_1fr]">
           <Link to="/" className="justify-self-start rounded-md">
-            <span className="text-[17px] font-semibold tracking-tight text-ink">Adil Arya</span>
+            <span className="text-[19px] font-semibold tracking-[-0.02em] text-ink">Adil Arya</span>
           </Link>
 
           <Tabs pathname={pathname} />
 
           <button
             onClick={() => setContactOpen(true)}
-            className="btn-base btn-primary col-start-2 row-start-1 justify-self-end whitespace-nowrap px-4 py-1.5 text-sm md:col-start-3"
+            className="nav-pill col-start-2 row-start-1 justify-self-end md:col-start-3"
           >
             Get in touch
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </>
