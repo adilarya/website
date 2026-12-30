@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect, lazy, Suspense } from 'react'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
-import { ArrowUpRight, X } from 'lucide-react'
+import { ChevronRight, X } from 'lucide-react'
 import { EXPERIENCE } from '../data/experience'
 import { lockScroll, unlockScroll } from '../lib/scrollLock'
 
@@ -14,7 +14,7 @@ const SPRING = { type: 'spring', stiffness: 260, damping: 30 }
 function LogoTile({ exp, size = 'md' }) {
   const dim = size === 'lg' ? 'w-20 h-20' : 'w-14 h-14'
   // 3D mark floats with no frame; 2D logos keep the bordered tile.
-  const box = exp.logo3d ? '' : 'rounded-xl overflow-hidden border border-line bg-white'
+  const box = exp.logo3d ? '' : 'rounded-[22%] overflow-hidden bg-white'
   return (
     <motion.div
       layoutId={`logo-${exp.slug}`}
@@ -38,7 +38,7 @@ function LogoTile({ exp, size = 'md' }) {
               e.currentTarget.nextSibling.style.display = 'flex'
             }}
           />
-          <span className="hidden w-full h-full items-center justify-center font-mono text-[11px] text-ink-soft">
+          <span className="hidden w-full h-full items-center justify-center text-xs font-medium text-ink-muted">
             {exp.initials}
           </span>
         </>
@@ -73,52 +73,46 @@ export default function Experience() {
           transition={{ duration: 0.55 }}
           className="mb-12"
         >
-          <h2 className="display text-3xl sm:text-[2.5rem]">Where I&apos;ve worked.</h2>
+          <h2 className="display text-[2.5rem] sm:text-[3.5rem]">Where I&apos;ve worked.</h2>
         </motion.div>
 
-        <div className="border-t border-line">
+        <div className="surface [--inset:6.25rem]">
           {EXPERIENCE.map((exp, i) => (
             <motion.div
               key={exp.slug}
+              className="row-item"
               initial={{ opacity: 0, y: 12 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
             >
               <button
                 onClick={() => setSelected(exp)}
-                className="group w-full text-left flex items-center justify-between gap-6 py-6 border-b border-line"
+                className="row w-full text-left flex items-center gap-4 px-6 py-5"
               >
-                <div className="flex items-center gap-5 min-w-0">
+                <div className="flex flex-1 items-center gap-5 min-w-0">
                   <LogoTile exp={exp} />
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
+                    <div>
                       <motion.span
                         layoutId={`company-${exp.slug}`}
                         transition={SPRING}
-                        className="font-serif text-2xl sm:text-3xl font-semibold text-ink"
+                        className="text-xl sm:text-2xl font-semibold tracking-tight text-ink"
                       >
                         {exp.company}
                       </motion.span>
-                      <ArrowUpRight
-                        size={18}
-                        className="text-ink-muted opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
-                      />
                     </div>
                     <motion.div
                       layoutId={`role-${exp.slug}`}
                       transition={SPRING}
-                      className="mt-1 text-sm sm:text-base text-ink-soft"
+                      className="mt-0.5 text-[15px] sm:text-[17px] leading-snug text-ink-muted"
                     >
                       {exp.role}
                     </motion.div>
+                    <div className="mt-1 text-[13px] text-ink-muted sm:hidden">{exp.period}</div>
                   </div>
                 </div>
-
-                <div className="flex-shrink-0 text-right pt-1">
-                  <div className="font-mono text-sm uppercase tracking-[0.06em] text-ink-muted whitespace-nowrap">
-                    {exp.period}
-                  </div>
-                </div>
+                <span className="hidden sm:block flex-shrink-0 text-[15px] text-ink-muted whitespace-nowrap">{exp.period}</span>
+                <ChevronRight size={20} className="flex-shrink-0 text-[#c7c7cc]" aria-hidden="true" />
               </button>
             </motion.div>
           ))}
@@ -129,7 +123,7 @@ export default function Experience() {
       <AnimatePresence>
         {selected && (
           <motion.div
-            className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+            className="fixed inset-0 z-[60] flex overflow-y-auto p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -139,18 +133,18 @@ export default function Experience() {
             aria-modal="true"
             aria-label={`${selected.company} — ${selected.role}`}
           >
-            <div className="absolute inset-0 bg-ink/40 supports-[backdrop-filter]:backdrop-blur-sm" />
+            <div className="fixed inset-0 bg-black/30 supports-[backdrop-filter]:backdrop-blur-md" />
 
             <motion.div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg bg-white border border-ink/15 rounded-3xl shadow-[0_30px_80px_-30px_rgba(20,20,20,0.5)] p-6 sm:p-8"
+              className="sheet max-w-lg p-6 sm:p-8"
             >
               <button
                 onClick={() => setSelected(null)}
                 aria-label="Close"
-                className="absolute top-4 right-4 p-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-ink/5 transition-colors z-10"
+                className="sheet-close"
               >
-                <X size={18} />
+                <X size={16} strokeWidth={2.5} />
               </button>
 
               {/* shared header */}
@@ -160,14 +154,14 @@ export default function Experience() {
                   <motion.span
                     layoutId={`company-${selected.slug}`}
                     transition={SPRING}
-                    className="block font-serif text-2xl sm:text-3xl font-semibold text-ink leading-tight"
+                    className="block text-2xl font-semibold tracking-tight text-ink leading-tight"
                   >
                     {selected.company}
                   </motion.span>
                   <motion.div
                     layoutId={`role-${selected.slug}`}
                     transition={SPRING}
-                    className="text-base text-ink-soft"
+                    className="mt-0.5 text-[17px] leading-snug text-ink-muted"
                   >
                     {selected.role}
                   </motion.div>
@@ -182,12 +176,12 @@ export default function Experience() {
                 transition={{ duration: 0.25, delay: 0.12 }}
               >
                 {selected.summary && (
-                  <p className="mt-6 text-[1.05rem] leading-relaxed text-ink">{selected.summary}</p>
+                  <p className="mt-6 text-[17px] leading-relaxed text-ink">{selected.summary}</p>
                 )}
 
                 <ul className="mt-4 space-y-2.5">
                   {selected.bullets.map((b, i) => (
-                    <li key={i} className="flex gap-3 text-sm leading-relaxed text-ink-soft">
+                    <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-ink-soft">
                       <span className="mt-2 flex-shrink-0 w-1 h-1 rounded-full bg-ink/40" />
                       <span>{b}</span>
                     </li>

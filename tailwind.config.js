@@ -7,28 +7,27 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans:  ['Geist', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        serif: ['Fraunces', 'Georgia', 'Cambria', 'serif'],
+        sans:  ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'Inter', '"Helvetica Neue"', '"Segoe UI"', 'sans-serif'],
         mono:  ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        // Pure-white, monochrome editorial. No color accent — ink only.
+        // Apple-style neutrals: light grey page, white cards, one blue for actions.
         paper: {
-          DEFAULT: '#ffffff', // base background
-          raised:  '#ffffff', // cards (separated by hairlines / soft shadow)
-          sunk:    '#f6f6f5', // faint neutral band for the rare alternating section
+          DEFAULT: '#f5f5f7', // page background
+          raised:  '#ffffff', // cards and sheets
+          sunk:    '#f5f5f7', // fills inside white cards (chips, inputs)
         },
         ink: {
-          DEFAULT: '#141414', // primary text — near-black
-          soft:    '#4a4a4a', // secondary text
-          muted:   '#8a8a8a', // metadata / captions
+          DEFAULT: '#1d1d1f', // primary text
+          soft:    '#424245', // secondary text
+          muted:   '#6e6e73', // metadata / captions
         },
-        // "accent" kept as a token so existing utilities resolve — but it's ink.
+        // Actions and links only.
         accent: {
-          DEFAULT: '#141414',
-          soft:    '#3a3a3a',
+          DEFAULT: '#0071e3', // filled buttons, focus
+          soft:    '#0066cc', // text links
         },
-        line: 'rgba(20, 20, 20, 0.12)',
+        line: 'rgba(0, 0, 0, 0.1)',
       },
       maxWidth: {
         measure: '38rem',

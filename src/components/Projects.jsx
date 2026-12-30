@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
 import { motion, AnimatePresence, useInView } from 'framer-motion'
-import { Github, ArrowUpRight, FileText, X } from 'lucide-react'
+import { Github, ArrowUpRight, ChevronRight, FileText, X } from 'lucide-react'
 import { PAPERS, PROJECTS } from '../data/projects'
 import HackerHallEntry from './HackerHallEntry'
 import { useTakeover } from '../takeover'
@@ -9,48 +9,36 @@ import { lockScroll, unlockScroll } from '../lib/scrollLock'
 const SPRING = { type: 'spring', stiffness: 260, damping: 30 }
 
 function CategoryHeader({ label }) {
-  return (
-    <div className="pb-2 border-b border-ink/20">
-      <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-ink">{label}</h3>
-    </div>
-  )
+  return <h3 className="mb-4 text-2xl font-semibold tracking-tight text-ink">{label}</h3>
 }
 
 // One list row (papers + projects share this). `kind` drives the layoutId + sub-line.
 function Row({ kind, item, onOpen }) {
-  const sub = kind === 'paper' ? item.venue : item.tags?.join('  ·  ')
+  const sub = kind === 'paper' ? item.venue : item.tags?.join(', ')
   return (
-    <button
-      onClick={onOpen}
-      className="group w-full text-left flex items-start justify-between gap-6 py-6 border-b border-line"
-    >
-      <div className="min-w-0">
-        <div className="flex items-center gap-2">
+    <div className="row-item">
+      <button onClick={onOpen} className="row w-full text-left flex items-center gap-4 px-6 py-5">
+        <div className="min-w-0 flex-1">
           <motion.span
             layoutId={`${kind}-${item.slug}`}
             transition={SPRING}
-            className="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug"
+            className="block text-lg sm:text-xl font-semibold tracking-tight text-ink leading-snug"
           >
             {item.title}
           </motion.span>
-          <ArrowUpRight
-            size={16}
-            className="flex-shrink-0 text-ink-muted opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
-          />
+          {sub && <div className="mt-0.5 text-[15px] text-ink-muted">{sub}</div>}
         </div>
-        {sub && <div className="mt-1.5 text-sm text-ink-soft">{sub}</div>}
-      </div>
-      <div className="flex-shrink-0 pt-1.5">
-        <span className="font-mono text-sm uppercase tracking-[0.06em] text-ink-muted whitespace-nowrap">{item.year}</span>
-      </div>
-    </button>
+        <span className="flex-shrink-0 text-[15px] text-ink-muted">{item.year}</span>
+        <ChevronRight size={20} className="flex-shrink-0 text-[#c7c7cc]" aria-hidden="true" />
+      </button>
+    </div>
   )
 }
 
 function LinkRow({ links }) {
   if (!links) return null
   const A = ({ href, children }) => (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-ink link-underline pb-0.5">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[15px] text-link">
       {children}
     </a>
   )
@@ -62,9 +50,9 @@ function LinkRow({ links }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="View on GitHub"
-          className="inline-flex items-center gap-1.5 text-sm text-ink hover:text-ink-soft transition-colors"
+          className="inline-flex items-center gap-1.5 text-[15px] text-link"
         >
-          <Github size={15} /> <ArrowUpRight size={13} />
+          <Github size={15} /> GitHub <ArrowUpRight size={13} />
         </a>
       )}
       {links.pdf    && <A href={links.pdf}><FileText size={14} /> PDF</A>}
@@ -78,8 +66,8 @@ function LinkRow({ links }) {
 function Tags({ tags }) {
   if (!tags?.length) return null
   return (
-    <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
-      {tags.map(t => <span key={t} className="font-mono text-[11px] text-ink-muted">{t}</span>)}
+    <div className="mt-4 flex flex-wrap gap-2">
+      {tags.map(t => <span key={t} className="chip">{t}</span>)}
     </div>
   )
 }
@@ -110,10 +98,10 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <h2 className="display text-3xl sm:text-[2.5rem]">What I&apos;ve built.</h2>
+          <h2 className="display text-[2.5rem] sm:text-[3.5rem]">What I&apos;ve built.</h2>
         </motion.div>
 
-        <div className="space-y-16">
+        <div className="space-y-14">
           {/* Hacker Hall — glitch entry → blocky takeover */}
           <motion.div initial={{ opacity: 0, y: 14 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }}>
             <HackerHallEntry onEnter={(e) => enter({ x: e.clientX, y: e.clientY }, '/terminal')} />
@@ -122,15 +110,15 @@ export default function Projects() {
           {/* Research Papers */}
           <motion.div initial={{ opacity: 0, y: 14 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }}>
             <CategoryHeader label="Research Papers" />
-            {PAPERS.length > 0 ? (
-              PAPERS.map(p => (
-                <Row key={p.slug} kind="paper" item={p} onOpen={() => setSelected({ kind: 'paper', item: p })} />
-              ))
-            ) : (
-              <div className="py-7">
-                <p className="font-serif text-xl text-ink-soft">Coming soon.</p>
-              </div>
-            )}
+            <div className="surface">
+              {PAPERS.length > 0 ? (
+                PAPERS.map(p => (
+                  <Row key={p.slug} kind="paper" item={p} onOpen={() => setSelected({ kind: 'paper', item: p })} />
+                ))
+              ) : (
+                <p className="px-6 py-7 text-[17px] text-ink-muted">Coming soon.</p>
+              )}
+            </div>
           </motion.div>
 
           {/* 02 — Hacker Hall: special interactive section, built next. */}
@@ -139,8 +127,7 @@ export default function Projects() {
           {PROJECTS.length > 0 && (
             <motion.div initial={{ opacity: 0, y: 14 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }}>
               <CategoryHeader label="Other Projects" />
-              {/* show ~3, scroll within the section for the rest */}
-              <div className="max-h-[360px] overflow-y-auto overscroll-contain pr-1">
+              <div className="surface">
                 {PROJECTS.map(p => (
                   <Row key={p.slug} kind="project" item={p} onOpen={() => setSelected({ kind: 'project', item: p })} />
                 ))}
@@ -149,9 +136,9 @@ export default function Projects() {
           )}
         </div>
 
-        <p className="mt-12 text-sm text-ink-muted">
+        <p className="mt-10 text-center text-[15px] text-ink-muted">
           More on{' '}
-          <a href="https://github.com/adilarya" target="_blank" rel="noopener noreferrer" className="text-ink link-underline pb-0.5">
+          <a href="https://github.com/adilarya" target="_blank" rel="noopener noreferrer" className="text-link">
             github.com/adilarya
           </a>
         </p>
@@ -161,7 +148,7 @@ export default function Projects() {
       <AnimatePresence>
         {selected && (
           <motion.div
-            className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+            className="fixed inset-0 z-[60] flex overflow-y-auto p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -171,24 +158,24 @@ export default function Projects() {
             aria-modal="true"
             aria-label={selected.item.title}
           >
-            <div className="absolute inset-0 bg-ink/40 supports-[backdrop-filter]:backdrop-blur-sm" />
+            <div className="fixed inset-0 bg-black/30 supports-[backdrop-filter]:backdrop-blur-md" />
 
             <motion.div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg bg-white border border-ink/15 rounded-3xl shadow-[0_30px_80px_-30px_rgba(20,20,20,0.5)] p-6 sm:p-8"
+              className="sheet max-w-lg p-6 sm:p-8"
             >
               <button
                 onClick={() => setSelected(null)}
                 aria-label="Close"
-                className="absolute top-4 right-4 p-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-ink/5 transition-colors z-10"
+                className="sheet-close"
               >
-                <X size={18} />
+                <X size={16} strokeWidth={2.5} />
               </button>
 
               <motion.span
                 layoutId={`${selected.kind}-${selected.item.slug}`}
                 transition={SPRING}
-                className="block font-serif text-xl sm:text-2xl font-semibold text-ink leading-tight pr-8"
+                className="block text-2xl font-semibold tracking-tight text-ink leading-tight pr-8"
               >
                 {selected.item.title}
               </motion.span>
@@ -201,12 +188,12 @@ export default function Projects() {
               >
                 {selected.kind === 'paper' ? (
                   <>
-                    {selected.item.authors && <p className="mt-2 text-sm text-ink-soft">{selected.item.authors}</p>}
-                    <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+                    {selected.item.authors && <p className="mt-2 text-[15px] text-ink-soft">{selected.item.authors}</p>}
+                    <p className="mt-1 text-[13px] text-ink-muted">
                       {selected.item.venue} · {selected.item.year}
                     </p>
                     {selected.item.abstract && (
-                      <p className="mt-5 text-[0.95rem] leading-relaxed text-ink">{selected.item.abstract}</p>
+                      <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">{selected.item.abstract}</p>
                     )}
                     <Tags tags={selected.item.tags} />
                     <LinkRow links={selected.item.links} />
@@ -214,7 +201,7 @@ export default function Projects() {
                 ) : (
                   <>
                     {selected.item.description && (
-                      <p className="mt-5 text-[0.95rem] leading-relaxed text-ink">{selected.item.description}</p>
+                      <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">{selected.item.description}</p>
                     )}
                     <Tags tags={selected.item.tags} />
                     <LinkRow links={selected.item.links} />

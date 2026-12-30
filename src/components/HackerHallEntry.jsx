@@ -2,30 +2,22 @@ import { ArrowUpRight } from 'lucide-react'
 
 export default function HackerHallEntry({ onEnter }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-      <span className="font-mono text-sm sm:text-base uppercase tracking-[0.14em] text-ink">
-        Browse Hackathon projects on the
-      </span>
-
-      <button
-        type="button"
-        onClick={onEnter}
-        aria-label="Enter the Terminal"
-        className="group inline-flex items-center gap-2 rounded-full bg-[#0a0a0c] px-5 py-2.5
-                   shadow-[0_10px_24px_-14px_rgba(20,20,20,0.9)]
-                   transition-[background-color,transform,box-shadow] duration-200
-                   hover:bg-[#1c1c22] hover:-translate-y-0.5
-                   hover:shadow-[0_16px_32px_-14px_rgba(20,20,20,0.95)]
-                   focus-visible-ring"
-      >
-        <span className="font-mono text-sm sm:text-base uppercase tracking-[0.14em] text-white">
+    <button
+      type="button"
+      onClick={onEnter}
+      aria-label="Enter the Terminal"
+      className="group flex w-full items-center justify-between gap-6 rounded-[1.75rem] bg-black px-6 py-8 text-left
+                 transition-transform duration-300 hover:scale-[1.01] active:scale-[0.99] sm:px-10 sm:py-10"
+    >
+      <span>
+        <span className="block text-[13px] sm:text-[15px] text-[#a1a1a6]">Browse hackathon projects on the</span>
+        <span className="mt-1 block text-3xl font-semibold tracking-tight text-white sm:text-[2.5rem] sm:leading-tight">
           Terminal
         </span>
-        <ArrowUpRight
-          size={17}
-          className="text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-        />
-      </button>
-    </div>
+      </span>
+      <span className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-full bg-white/15 text-white transition-colors group-hover:bg-white/25">
+        <ArrowUpRight size={20} />
+      </span>
+    </button>
   )
 }

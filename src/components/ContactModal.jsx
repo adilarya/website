@@ -40,7 +40,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 function Field({ label, children }) {
   return (
     <label className="block">
-      <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted mb-1.5">
+      <span className="block text-[13px] font-medium text-ink-soft mb-1.5">
         {label}
       </span>
       {children}
@@ -49,8 +49,8 @@ function Field({ label, children }) {
 }
 
 const INPUT_BASE =
-  'w-full bg-white border px-4 py-2.5 text-sm text-ink ' +
-  'placeholder:text-ink-muted focus:outline-none transition-colors'
+  'w-full bg-paper-sunk border px-4 py-2.5 text-[17px] text-ink ' +
+  'placeholder:text-ink-muted focus:outline-none focus:bg-white focus:ring-4 transition'
 
 export default function ContactModal({ open, onClose }) {
   const [form, setForm]     = useState(EMPTY)
@@ -114,10 +114,8 @@ export default function ContactModal({ open, onClose }) {
     try { window.turnstile?.reset?.(widgetIdRef.current) } catch { /* ignore */ }
   }
 
-  // Single-line inputs are pills; the multi-line message box gets softly rounded
-  // corners instead (a full pill would clip its text).
-  const cls = (field, shape = 'rounded-full') =>
-    `${INPUT_BASE} ${shape} ${errors[field] ? 'border-red-500 focus:border-red-500' : 'border-ink/20 focus:border-ink'}`
+  const cls = (field) =>
+    `${INPUT_BASE} rounded-xl ${errors[field] ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15' : 'border-transparent focus:border-accent focus:ring-accent/15'}`
 
   // Update a field, and clear its red highlight as soon as the user types.
   const set = (k) => (e) => {
@@ -199,7 +197,7 @@ export default function ContactModal({ open, onClose }) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+          className="fixed inset-0 z-[60] flex overflow-y-auto p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -210,7 +208,7 @@ export default function ContactModal({ open, onClose }) {
           aria-label="Contact form"
         >
           {/* backdrop */}
-          <div className="absolute inset-0 bg-ink/40 supports-[backdrop-filter]:backdrop-blur-sm" />
+          <div className="fixed inset-0 bg-black/30 supports-[backdrop-filter]:backdrop-blur-md" />
 
           {/* panel */}
           <motion.div
@@ -219,30 +217,30 @@ export default function ContactModal({ open, onClose }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.99 }}
             transition={{ duration: 0.22, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="relative w-full max-w-md bg-white border border-ink/15 rounded-3xl shadow-[0_30px_80px_-30px_rgba(20,20,20,0.5)] p-6 sm:p-8"
+            className="sheet max-w-md p-6 sm:p-8"
           >
             <button
               onClick={onClose}
               aria-label="Close"
-              className="absolute top-4 right-4 p-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-ink/5 transition-colors"
+              className="sheet-close"
             >
-              <X size={18} />
+              <X size={16} strokeWidth={2.5} />
             </button>
 
             {status === 'success' ? (
               <div className="py-6 text-center">
                 <h3 className="display text-2xl">Thanks — it’s on its way.</h3>
-                <p className="mt-3 text-sm text-ink-soft">
+                <p className="mt-3 text-[15px] text-ink-muted">
                   I’ll get back to you at <span className="text-ink">{form.email}</span> soon.
                 </p>
-                <button onClick={onClose} className="btn-base btn-ghost rounded-full mt-6 px-6 py-2.5 text-sm">
+                <button onClick={onClose} className="btn-base btn-ghost mt-6 px-6 py-2.5 text-[15px]">
                   Close
                 </button>
               </div>
             ) : (
               <>
-                <h3 className="display text-2xl sm:text-[1.75rem] mb-1">Get in touch.</h3>
-                <p className="text-sm text-ink-soft mb-6">
+                <h3 className="display text-[1.75rem] mb-2">Get in touch.</h3>
+                <p className="text-[15px] text-ink-muted mb-6 pr-6">
                   Tell me a little about why you’re reaching out and I’ll reply by email.
                 </p>
 
@@ -289,13 +287,13 @@ export default function ContactModal({ open, onClose }) {
                       value={form.message}
                       onChange={set('message')}
                       placeholder="A few sentences is plenty."
-                      className={`${cls('message', 'rounded-2xl')} resize-none`}
+                      className={`${cls('message')} resize-none`}
                       aria-invalid={!!errors.message}
                     />
                   </Field>
 
                   {error && (
-                    <p className="text-sm text-red-600 border-l-2 border-red-500 pl-3" role="alert">
+                    <p className="text-[15px] text-red-600" role="alert">
                       {error}
                     </p>
                   )}
@@ -305,7 +303,7 @@ export default function ContactModal({ open, onClose }) {
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
-                    className="btn-base btn-primary rounded-full w-full justify-center px-5 py-3 text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="btn-base btn-primary w-full justify-center px-5 py-3 text-[17px] disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {status === 'submitting' ? 'Sending…' : 'Send message'}
                   </button>

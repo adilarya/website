@@ -66,21 +66,12 @@ src/
 
 ## 🎨 Design System
 
-**Colors (Dark Mode)**
-- Background: `#09090f`
-- Surface: `#12121e`
-- Primary gradient: `indigo-400 → cyan-400` (`#818cf8 → #22d3ee`)
-- Text: `gray-100` / `gray-400` / `gray-600`
+Apple-style, light only. Tokens live in `tailwind.config.js`, shared pieces in `src/index.css`.
 
-**Typography**
-- Body: Inter (Google Fonts)
-- Code/mono: JetBrains Mono
-
-**Key design decisions**
-- Asymmetric layouts (no centered everything)
-- Gantt chart as the layout centerpiece vs. typical card grids
-- Glassmorphism-lite cards
-- Subtle depth via layered shadows + glow effects
+- Page `#f5f5f7`, cards and sheets `#ffffff`, text `#1d1d1f` / `#6e6e73`
+- Blue is for actions only: `#0071e3` buttons, `#0066cc` links
+- Type: San Francisco on Apple devices, Inter elsewhere, Geist Mono on `/terminal`
+- `.surface` + `.row` for grouped lists, `.sheet` for popups, `.chip` for tags
 
 ## 🗓️ Timeline Data
 

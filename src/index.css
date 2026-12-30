@@ -2,30 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   PURE-WHITE MONOCHROME EDITORIAL BASE
-   White, typographic, ink-only. No color accent — emphasis is weight & contrast.
-   ───────────────────────────────────────────────────────────────────────── */
+/* Apple-style base: light grey page, white cards, system type, blue actions. */
 
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
 
   html {
     scroll-behavior: smooth;
-    background-color: #ffffff;
+    background-color: #f5f5f7;
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
 
   body {
-    background-color: #ffffff;
-    color: #141414;
-    font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    font-feature-settings: 'cv01', 'ss01';
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', 'Segoe UI', sans-serif;
+    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    line-height: 1.6;
+    line-height: 1.47;
     overflow-x: hidden;
   }
 
@@ -45,10 +42,10 @@
 
   a { color: inherit; text-decoration: none; }
 
-  ::selection { background: rgba(20, 20, 20, 0.12); color: #141414; }
+  ::selection { background: rgba(0, 113, 227, 0.2); }
 
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: #ffffff; }
+  ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: rgba(20, 20, 20, 0.22); border-radius: 6px; }
   ::-webkit-scrollbar-thumb:hover { background: rgba(20, 20, 20, 0.4); }
 
@@ -66,86 +63,96 @@
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   EDITORIAL BUILDING BLOCKS
-   ───────────────────────────────────────────────────────────────────────── */
-
 @layer components {
-
-  /* Section eyebrow — quiet mono label (grey, not black, so it recedes) */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: 'Geist Mono', ui-monospace, monospace;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #6f6f6f;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 1.75rem;
-    height: 1px;
-    background: #141414;
-    opacity: 0.5;
-  }
-
   .display {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.04;
-    color: #141414;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.07;
+    color: #1d1d1f;
   }
 
+  /* White rounded card. Clips its rows so their hover fill follows the corners. */
   .surface {
     background-color: #ffffff;
-    border: 1px solid rgba(20, 20, 20, 0.12);
-    border-radius: 0.875rem;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    border-radius: 1.75rem;
+    overflow: hidden;
   }
-  .surface:hover {
-    border-color: rgba(20, 20, 20, 0.28);
-    box-shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 14px 30px -18px rgba(20, 20, 20, 0.25);
+
+  /* List row inside a .surface, with an inset hairline between rows. */
+  .row { position: relative; transition: background-color 0.2s ease; }
+  .row:hover { background-color: #fafafc; }
+  .row:active { background-color: #f0f0f2; }
+  .row-item + .row-item .row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 1.5rem;
+    left: var(--inset, 1.5rem);
+    height: 1px;
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  /* Modal sheet and its round grey close button */
+  .sheet {
+    position: relative;
+    margin: auto;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 1.75rem;
+    box-shadow: 0 24px 80px -12px rgba(0, 0, 0, 0.28);
+  }
+  .sheet-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: #e8e8ed;
+    color: #6e6e73;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .sheet-close:hover { background: #dcdce1; color: #1d1d1f; }
+
+  .chip {
+    border-radius: 999px;
+    background: #f5f5f7;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8125rem;
+    color: #424245;
   }
 
   .btn-base {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    border-radius: 2px; /* box-like, crisp corners (matches the portrait) */
-    font-weight: 500;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    gap: 0.375rem;
+    border-radius: 999px;
+    font-weight: 400;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   }
-  .btn-primary { background: #141414; color: #ffffff; }
-  .btn-primary:hover { background: #000000; transform: translateY(-1px); }
-  .btn-ghost {
-    background: transparent;
-    color: #141414;
-    border: 1px solid rgba(20, 20, 20, 0.24);
+  .btn-base:active { transform: scale(0.97); }
+  .btn-primary { background: #0071e3; color: #ffffff; }
+  .btn-primary:hover { background: #0077ed; }
+  .btn-ghost { background: #e8e8ed; color: #1d1d1f; }
+  .btn-ghost:hover { background: #dcdce1; }
+
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid rgba(0, 113, 227, 0.6);
+    outline-offset: 2px;
   }
-  .btn-ghost:hover { border-color: #141414; background: rgba(20, 20, 20, 0.03); }
+  .row:focus-visible { outline-offset: -3px; border-radius: 1.75rem; }
 }
 
 @layer utilities {
-  /* Animated black underline for links / active nav */
-  .link-underline {
-    background-image: linear-gradient(#141414, #141414);
-    background-size: 0% 1px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-  .link-underline:hover { background-size: 100% 1px; }
-  .link-underline-active { background-size: 100% 1px; }
-
-  .min-w-safe { min-width: 0; }
-  .min-h-safe { min-height: 0; }
+  .text-link { color: #0066cc; }
+  .text-link:hover { text-decoration: underline; text-underline-offset: 0.15em; }
 
   .focus-visible-ring:focus-visible {
-    outline: 2px solid #141414;
+    outline: 2px solid #0071e3;
     outline-offset: 2px;
   }
 }
