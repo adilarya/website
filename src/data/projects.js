@@ -1,17 +1,33 @@
-// ── Research Papers ──────────────────────────────────────────────────────────
+// ── Research ──────────────────────────────────────────────────────────
 // Fill these in. Each opens a popup. Shape:
-//   { slug, title, authors, venue, year, abstract, tags: [], links: { arxiv, pdf, doi } }
+//   { slug, title, authors, venue, year, abstract, tags: [], links: { github, arxiv, pdf, doi } }
 export const PAPERS = [
-  // {
-  //   slug: 'imitation-of-imitations',
-  //   title: 'Imitation of Imitations: Model Collapse under Synthetic Training Data',
-  //   authors: 'A. Arya',
-  //   venue: 'arXiv preprint (in preparation)',
-  //   year: '2026',
-  //   abstract: 'A paragraph or two describing the work — shown in the popup.',
-  //   tags: ['LLMs', 'Synthetic Data', 'Model Collapse'],
-  //   links: { arxiv: '#', pdf: '#' },
-  // },
+  {
+    slug: 'video-prompt-inversion',
+    title: 'What Prompt Made This Video? Prefix Captioning for Video Prompt Inversion',
+    authors: 'Adil Arya',
+    venue: 'Course project, Deep Learning for Computer Vision, Columbia',
+    year: '2026',
+    abstract:
+      'Given an AI-generated video, recover the text prompt that made it. A frozen CLIP encoder and a small temporal encoder feed a fine-tuned GPT-2, trained on about 50,000 video–prompt pairs with near-duplicate prompts kept out of the test set. It beats copying the nearest training prompt (0.69 vs 0.64 CLIP text similarity), and scoring drops to 0.53 when videos are shuffled, so it really is reading the video. The temporal encoder and contrastive loss gave no clear gain on the test set.',
+    tags: ['PyTorch', 'CLIP', 'GPT-2', 'Computer Vision'],
+    links: {
+      github: 'https://github.com/adilarya/video-prompt-inversion',
+      pdf: 'https://github.com/adilarya/video-prompt-inversion/blob/main/report/Video_Prompt_Inversion.pdf',
+    },
+  },
+  {
+    slug: 'basic-pitch',
+    title: 'Reimplementing Basic Pitch: Polyphonic Note Transcription',
+    authors: 'Adil Arya',
+    venue: 'Course project, Neural Networks and Deep Learning, Columbia',
+    year: '2026',
+    abstract:
+      'A from-scratch reimplementation of Spotify’s Basic Pitch (ICASSP 2022), a tiny network that turns recordings of any instrument into notes, trained on guitar, piano and multi-instrument data. It matches or beats the paper’s frame accuracy on all three test sets, but falls short on note accuracy for guitar and piano. Along the way I found that the onset loss described in the paper differs from the released code’s default: used as written, it makes the model fire far too many notes, and the plain loss raises note F-scores by 0.20 to 0.32.',
+    tags: ['TensorFlow', 'Keras', 'Audio', 'Music Transcription'],
+    // The repo is private, so there is nothing to link yet.
+    links: null,
+  },
 ]
 
 // ── Other Projects ───────────────────────────────────────────────────────────

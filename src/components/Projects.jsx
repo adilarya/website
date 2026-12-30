@@ -107,9 +107,9 @@ export default function Projects() {
             <HackerHallEntry onEnter={(e) => enter({ x: e.clientX, y: e.clientY }, '/terminal')} />
           </motion.div>
 
-          {/* Research Papers */}
+          {/* Research */}
           <motion.div initial={{ opacity: 0, y: 14 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }}>
-            <CategoryHeader label="Research Papers" />
+            <CategoryHeader label="Research" />
             <div className="surface">
               {PAPERS.length > 0 ? (
                 PAPERS.map(p => (
