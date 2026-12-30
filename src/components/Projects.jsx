@@ -90,7 +90,7 @@ export default function Projects() {
   }, [selected])
 
   return (
-    <section id="projects" ref={ref} className="relative pt-32 pb-24">
+    <section id="projects" ref={ref} className="relative pt-36 pb-24 md:pt-32">
       <div className="max-w-5xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 16 }}

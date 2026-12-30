@@ -11,7 +11,7 @@ const rise = (delay = 0) => ({
 
 export default function Hero() {
   return (
-    <section className="px-6 pt-28 pb-16 sm:pt-32 sm:pb-24">
+    <section className="px-6 pt-36 pb-16 md:pt-32 sm:pb-24">
       <div className="mx-auto max-w-3xl text-center">
         <motion.h1 {...rise(0.05)} className="display text-[3.5rem] sm:text-7xl lg:text-[6rem]">
           Adil Arya
