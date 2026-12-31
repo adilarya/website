@@ -78,7 +78,7 @@
   .hero-photo {
     position: absolute;
     inset: 0 0 0 auto;
-    width: 66%;
+    width: 60%;
     max-width: 1500px;
     overflow: hidden;
   }
@@ -87,7 +87,6 @@
     height: 100%;
     object-fit: cover;
     object-position: 50% 30%;
-    filter: brightness(0.9) contrast(1.14);
   }
   /* Lights the photo like a stage: bright on the face and hands, falling off to
      black at every edge so the frame never shows. */

@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import BlockTransition from './components/BlockTransition'
 
-// enter(origin, dest): black blocks swallow the screen from `origin`, the route
+// enter(origin, dest): blocks swallow the screen from `origin`, the route
 // changes to `dest` at full black, then the blocks recede to reveal it.
 const TakeoverCtx = createContext(() => {})
 export const useTakeover = () => useContext(TakeoverCtx)

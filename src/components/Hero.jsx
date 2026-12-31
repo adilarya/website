@@ -22,11 +22,14 @@ export default function Hero() {
           initial={{ scale: 1.06 }}
           animate={{ scale: 1 }}
           transition={{ duration: 2.4, ease: [0.16, 1, 0.3, 1] }}
-          src="/portrait.jpg"
+          src="/hero-1400.webp"
+          srcSet="/hero-1400.webp 1400w, /hero-2412.webp 2412w"
+          sizes="(max-width: 767px) 130vw, 60vw"
           alt="Adil Arya singing and playing acoustic guitar at a microphone"
-          width={1206}
-          height={1303}
+          width={2412}
+          height={2606}
           decoding="async"
+          fetchpriority="high"
         />
       </motion.div>
 
