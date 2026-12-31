@@ -15,9 +15,13 @@ export default function Hero() {
         className="hero-photo"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.1, ease: 'easeOut' }}
+        transition={{ duration: 1.4, ease: 'easeOut' }}
       >
-        <img
+        {/* settles back slightly as it fades up, like a slow camera pull */}
+        <motion.img
+          initial={{ scale: 1.06 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2.4, ease: [0.16, 1, 0.3, 1] }}
           src="/portrait.jpg"
           alt="Adil Arya singing and playing acoustic guitar at a microphone"
           width={1206}

@@ -12,7 +12,7 @@ const SPRING = { type: 'spring', stiffness: 260, damping: 30 }
 // Logo tile — shared between the list row and the popup so it can glide
 // between them. Renders a 3D mark when `exp.logo3d` is set, else the 2D image.
 function LogoTile({ exp, size = 'md' }) {
-  const dim = size === 'lg' ? 'w-20 h-20' : 'w-14 h-14'
+  const dim = size === 'lg' ? 'w-20 h-20' : 'w-14 h-14 sm:w-[4.5rem] sm:h-[4.5rem]'
   // 3D mark floats with no frame; 2D logos keep the bordered tile.
   const box = exp.logo3d ? 'logo-3d' : 'rounded overflow-hidden bg-white'
   return (
@@ -87,16 +87,16 @@ export default function Experience() {
             >
               <button
                 onClick={() => setSelected(exp)}
-                className="row w-full text-left flex items-center gap-4 py-5"
+                className="row w-full text-left flex items-center gap-6 py-6 sm:py-9"
               >
-                <div className="flex flex-1 items-center gap-5 min-w-0">
+                <div className="flex flex-1 items-center gap-5 min-w-0 sm:gap-7">
                   <LogoTile exp={exp} />
                   <div className="min-w-0">
                     <div>
                       <motion.span
                         layoutId={`company-${exp.slug}`}
                         transition={SPRING}
-                        className="text-xl sm:text-2xl font-medium tracking-[-0.025em] text-ink"
+                        className="text-[22px] sm:text-[28px] leading-tight font-medium tracking-[-0.03em] text-ink"
                       >
                         {exp.company}
                       </motion.span>
@@ -111,7 +111,10 @@ export default function Experience() {
                     <div className="mt-1 text-[13px] text-ink-muted sm:hidden">{exp.period}</div>
                   </div>
                 </div>
-                <span className="hidden sm:block flex-shrink-0 text-[15px] text-ink-muted whitespace-nowrap">{exp.period}</span>
+                <span className="hidden w-[21rem] flex-shrink-0 text-[15px] leading-snug text-ink-soft lg:block">
+                  {exp.summary}
+                </span>
+                <span className="hidden w-[9.5rem] flex-shrink-0 text-right sm:block text-[15px] text-ink-muted whitespace-nowrap">{exp.period}</span>
                 <ChevronRight size={20} className="row-chevron" aria-hidden="true" />
               </button>
             </motion.div>

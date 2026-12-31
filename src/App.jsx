@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
 import { TakeoverProvider } from './takeover'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -24,6 +25,7 @@ function App() {
   const isHall = pathname === '/terminal'
 
   return (
+    <MotionConfig reducedMotion="user">
     <TakeoverProvider>
       <div className={`min-h-screen antialiased ${isHall ? 'bg-black text-white' : 'bg-paper text-ink'}`}>
         <ScrollToTop />
@@ -40,6 +42,7 @@ function App() {
         </main>
       </div>
     </TakeoverProvider>
+    </MotionConfig>
   )
 }
 

@@ -11,7 +11,7 @@ const SPRING = { type: 'spring', stiffness: 260, damping: 30 }
 // Logo tile, shared between row and popup so it glides between them. Renders a
 // 3D mark when `edu.logo3d` is set (no frame), else the 2D image in a tile.
 function LogoTile({ edu, size = 'md' }) {
-  const dim = size === 'lg' ? 'w-20 h-20' : 'w-14 h-14'
+  const dim = size === 'lg' ? 'w-20 h-20' : 'w-14 h-14 sm:w-[4.5rem] sm:h-[4.5rem]'
   const box = edu.logo3d ? 'logo-3d' : 'rounded overflow-hidden bg-white'
   return (
     <motion.div
@@ -92,16 +92,16 @@ export default function Education() {
             >
               <button
                 onClick={() => setSelected(edu)}
-                className="row w-full text-left flex items-center gap-4 py-5"
+                className="row w-full text-left flex items-center gap-6 py-6 sm:py-9"
               >
-                <div className="flex flex-1 items-center gap-5 min-w-0">
+                <div className="flex flex-1 items-center gap-5 min-w-0 sm:gap-7">
                   <LogoTile edu={edu} />
                   <div className="min-w-0">
                     <div>
                       <motion.span
                         layoutId={`edu-school-${edu.slug}`}
                         transition={SPRING}
-                        className="text-xl sm:text-2xl font-medium tracking-[-0.025em] text-ink"
+                        className="text-[22px] sm:text-[28px] leading-tight font-medium tracking-[-0.03em] text-ink"
                       >
                         {edu.school}
                       </motion.span>
@@ -116,7 +116,12 @@ export default function Education() {
                     <div className="mt-1 text-[13px] text-ink-muted sm:hidden">{edu.period}</div>
                   </div>
                 </div>
-                <span className="hidden sm:block flex-shrink-0 text-[15px] text-ink-muted whitespace-nowrap">{edu.period}</span>
+                <span className="hidden w-[15rem] flex-shrink-0 text-[15px] leading-snug text-ink-soft lg:block">
+                  {edu.location}
+                  {edu.gpa && <span className="block">GPA {edu.gpa}</span>}
+                  {edu.honors.length > 0 && <span className="block text-ink-muted">{edu.honors.join(', ')}</span>}
+                </span>
+                <span className="hidden w-[9.5rem] flex-shrink-0 text-right sm:block text-[15px] text-ink-muted whitespace-nowrap">{edu.period}</span>
                 <ChevronRight size={20} className="row-chevron" aria-hidden="true" />
               </button>
             </motion.div>

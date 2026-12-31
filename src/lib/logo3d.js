@@ -457,7 +457,7 @@ export function createLogoInstance(container, kind, opts = {}) {
 
   const pivot = new THREE.Group()
   const logo = new THREE.Group()
-  const mat = new THREE.MeshPhysicalMaterial({ color: cfg.color ?? 0x0c0c0e, ...MATTE })
+  const mat = new THREE.MeshPhysicalMaterial({ color: cfg.color ?? 0x74767c, ...MATTE })
   geos.forEach(g => logo.add(new THREE.Mesh(g, mat)))
   if (cfg.flipX) logo.rotation.x = Math.PI // SVG y-down -> y-up
   pivot.add(logo)

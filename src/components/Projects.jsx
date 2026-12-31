@@ -9,7 +9,7 @@ import { lockScroll, unlockScroll } from '../lib/scrollLock'
 const SPRING = { type: 'spring', stiffness: 260, damping: 30 }
 
 function CategoryHeader({ label }) {
-  return <h3 className="mb-3 text-[15px] font-medium text-ink-muted">{label}</h3>
+  return <h3 className="mb-4 text-[17px] font-medium tracking-[-0.015em] text-ink">{label}</h3>
 }
 
 // One list row (papers + projects share this). `kind` drives the layoutId + sub-line.
@@ -17,17 +17,20 @@ function Row({ kind, item, onOpen }) {
   const sub = kind === 'paper' ? item.venue : item.tags?.join(', ')
   return (
     <div className="row-item">
-      <button onClick={onOpen} className="row w-full text-left flex items-center gap-4 py-5">
+      <button onClick={onOpen} className="row w-full text-left flex items-center gap-6 py-6">
         <div className="min-w-0 flex-1">
           <motion.span
             layoutId={`${kind}-${item.slug}`}
             transition={SPRING}
-            className="block text-xl sm:text-2xl font-medium tracking-[-0.025em] text-ink leading-tight"
+            className="block text-xl sm:text-[26px] font-medium tracking-[-0.03em] text-ink leading-tight"
           >
             {item.title}
           </motion.span>
-          {sub && <div className="mt-1 text-[15px] text-ink-muted">{sub}</div>}
+          {sub && <div className={`mt-1.5 text-[15px] text-ink-muted ${kind === 'project' ? 'lg:hidden' : ''}`}>{sub}</div>}
         </div>
+        {sub && kind === 'project' && (
+          <span className="hidden w-[17rem] flex-shrink-0 text-[15px] text-ink-muted lg:block">{sub}</span>
+        )}
         <span className="flex-shrink-0 text-[15px] text-ink-muted">{item.year}</span>
         <ChevronRight size={20} className="row-chevron" aria-hidden="true" />
       </button>
@@ -101,7 +104,7 @@ export default function Projects() {
           <h2 className="display text-[clamp(2.75rem,7vw,5.25rem)]">What I&apos;ve built.</h2>
         </motion.div>
 
-        <div className="space-y-14">
+        <div className="space-y-20">
           {/* Hacker Hall — glitch entry → blocky takeover */}
           <motion.div initial={{ opacity: 0, y: 14 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }}>
             <HackerHallEntry onEnter={(e) => enter({ x: e.clientX, y: e.clientY }, '/terminal')} />
