@@ -9,7 +9,7 @@ import { lockScroll, unlockScroll } from '../lib/scrollLock'
 const SPRING = { type: 'spring', stiffness: 260, damping: 30 }
 
 function CategoryHeader({ label }) {
-  return <h3 className="mb-4 text-2xl font-semibold tracking-tight text-ink">{label}</h3>
+  return <h3 className="mb-3 text-[15px] font-medium text-ink-muted">{label}</h3>
 }
 
 // One list row (papers + projects share this). `kind` drives the layoutId + sub-line.
@@ -17,19 +17,19 @@ function Row({ kind, item, onOpen }) {
   const sub = kind === 'paper' ? item.venue : item.tags?.join(', ')
   return (
     <div className="row-item">
-      <button onClick={onOpen} className="row w-full text-left flex items-center gap-4 px-6 py-5">
+      <button onClick={onOpen} className="row w-full text-left flex items-center gap-4 py-5">
         <div className="min-w-0 flex-1">
           <motion.span
             layoutId={`${kind}-${item.slug}`}
             transition={SPRING}
-            className="block text-lg sm:text-xl font-semibold tracking-tight text-ink leading-snug"
+            className="block text-xl sm:text-2xl font-medium tracking-[-0.025em] text-ink leading-tight"
           >
             {item.title}
           </motion.span>
-          {sub && <div className="mt-0.5 text-[15px] text-ink-muted">{sub}</div>}
+          {sub && <div className="mt-1 text-[15px] text-ink-muted">{sub}</div>}
         </div>
         <span className="flex-shrink-0 text-[15px] text-ink-muted">{item.year}</span>
-        <ChevronRight size={20} className="flex-shrink-0 text-[#c7c7cc]" aria-hidden="true" />
+        <ChevronRight size={20} className="row-chevron" aria-hidden="true" />
       </button>
     </div>
   )
@@ -98,7 +98,7 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <h2 className="display text-[2.5rem] sm:text-[3.5rem]">What I&apos;ve built.</h2>
+          <h2 className="display text-[clamp(2.75rem,7vw,5.25rem)]">What I&apos;ve built.</h2>
         </motion.div>
 
         <div className="space-y-14">
@@ -116,7 +116,7 @@ export default function Projects() {
                   <Row key={p.slug} kind="paper" item={p} onOpen={() => setSelected({ kind: 'paper', item: p })} />
                 ))
               ) : (
-                <p className="px-6 py-7 text-[17px] text-ink-muted">Coming soon.</p>
+                <p className="py-7 text-[17px] text-ink-muted">Coming soon.</p>
               )}
             </div>
           </motion.div>
@@ -158,7 +158,7 @@ export default function Projects() {
             aria-modal="true"
             aria-label={selected.item.title}
           >
-            <div className="fixed inset-0 bg-black/30 supports-[backdrop-filter]:backdrop-blur-md" />
+            <div className="scrim" />
 
             <motion.div
               onClick={(e) => e.stopPropagation()}
@@ -175,7 +175,7 @@ export default function Projects() {
               <motion.span
                 layoutId={`${selected.kind}-${selected.item.slug}`}
                 transition={SPRING}
-                className="block text-2xl font-semibold tracking-tight text-ink leading-tight pr-8"
+                className="block text-2xl font-medium tracking-[-0.025em] text-ink leading-tight pr-8"
               >
                 {selected.item.title}
               </motion.span>

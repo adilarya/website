@@ -14,7 +14,7 @@ const SPRING = { type: 'spring', stiffness: 260, damping: 30 }
 function LogoTile({ exp, size = 'md' }) {
   const dim = size === 'lg' ? 'w-20 h-20' : 'w-14 h-14'
   // 3D mark floats with no frame; 2D logos keep the bordered tile.
-  const box = exp.logo3d ? '' : 'rounded-[22%] overflow-hidden bg-white'
+  const box = exp.logo3d ? 'logo-3d' : 'rounded overflow-hidden bg-white'
   return (
     <motion.div
       layoutId={`logo-${exp.slug}`}
@@ -73,10 +73,10 @@ export default function Experience() {
           transition={{ duration: 0.55 }}
           className="mb-12"
         >
-          <h2 className="display text-[2.5rem] sm:text-[3.5rem]">Where I&apos;ve worked.</h2>
+          <h2 className="display text-[clamp(2.75rem,7vw,5.25rem)]">Where I&apos;ve worked.</h2>
         </motion.div>
 
-        <div className="surface [--inset:6.25rem]">
+        <div className="surface">
           {EXPERIENCE.map((exp, i) => (
             <motion.div
               key={exp.slug}
@@ -87,7 +87,7 @@ export default function Experience() {
             >
               <button
                 onClick={() => setSelected(exp)}
-                className="row w-full text-left flex items-center gap-4 px-6 py-5"
+                className="row w-full text-left flex items-center gap-4 py-5"
               >
                 <div className="flex flex-1 items-center gap-5 min-w-0">
                   <LogoTile exp={exp} />
@@ -96,7 +96,7 @@ export default function Experience() {
                       <motion.span
                         layoutId={`company-${exp.slug}`}
                         transition={SPRING}
-                        className="text-xl sm:text-2xl font-semibold tracking-tight text-ink"
+                        className="text-xl sm:text-2xl font-medium tracking-[-0.025em] text-ink"
                       >
                         {exp.company}
                       </motion.span>
@@ -112,7 +112,7 @@ export default function Experience() {
                   </div>
                 </div>
                 <span className="hidden sm:block flex-shrink-0 text-[15px] text-ink-muted whitespace-nowrap">{exp.period}</span>
-                <ChevronRight size={20} className="flex-shrink-0 text-[#c7c7cc]" aria-hidden="true" />
+                <ChevronRight size={20} className="row-chevron" aria-hidden="true" />
               </button>
             </motion.div>
           ))}
@@ -133,7 +133,7 @@ export default function Experience() {
             aria-modal="true"
             aria-label={`${selected.company} — ${selected.role}`}
           >
-            <div className="fixed inset-0 bg-black/30 supports-[backdrop-filter]:backdrop-blur-md" />
+            <div className="scrim" />
 
             <motion.div
               onClick={(e) => e.stopPropagation()}
@@ -154,7 +154,7 @@ export default function Experience() {
                   <motion.span
                     layoutId={`company-${selected.slug}`}
                     transition={SPRING}
-                    className="block text-2xl font-semibold tracking-tight text-ink leading-tight"
+                    className="block text-2xl font-medium tracking-[-0.025em] text-ink leading-tight"
                   >
                     {selected.company}
                   </motion.span>

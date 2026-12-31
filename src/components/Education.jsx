@@ -12,7 +12,7 @@ const SPRING = { type: 'spring', stiffness: 260, damping: 30 }
 // 3D mark when `edu.logo3d` is set (no frame), else the 2D image in a tile.
 function LogoTile({ edu, size = 'md' }) {
   const dim = size === 'lg' ? 'w-20 h-20' : 'w-14 h-14'
-  const box = edu.logo3d ? '' : 'rounded-[22%] overflow-hidden bg-white'
+  const box = edu.logo3d ? 'logo-3d' : 'rounded overflow-hidden bg-white'
   return (
     <motion.div
       layoutId={`edu-logo-${edu.slug}`}
@@ -78,10 +78,10 @@ export default function Education() {
           transition={{ duration: 0.55 }}
           className="mb-12"
         >
-          <h2 className="display text-[2.5rem] sm:text-[3.5rem]">Where I&apos;ve studied.</h2>
+          <h2 className="display text-[clamp(2.75rem,7vw,5.25rem)]">Where I&apos;ve studied.</h2>
         </motion.div>
 
-        <div className="surface [--inset:6.25rem]">
+        <div className="surface">
           {EDUCATION.map((edu, i) => (
             <motion.div
               key={edu.slug}
@@ -92,7 +92,7 @@ export default function Education() {
             >
               <button
                 onClick={() => setSelected(edu)}
-                className="row w-full text-left flex items-center gap-4 px-6 py-5"
+                className="row w-full text-left flex items-center gap-4 py-5"
               >
                 <div className="flex flex-1 items-center gap-5 min-w-0">
                   <LogoTile edu={edu} />
@@ -101,7 +101,7 @@ export default function Education() {
                       <motion.span
                         layoutId={`edu-school-${edu.slug}`}
                         transition={SPRING}
-                        className="text-xl sm:text-2xl font-semibold tracking-tight text-ink"
+                        className="text-xl sm:text-2xl font-medium tracking-[-0.025em] text-ink"
                       >
                         {edu.school}
                       </motion.span>
@@ -117,7 +117,7 @@ export default function Education() {
                   </div>
                 </div>
                 <span className="hidden sm:block flex-shrink-0 text-[15px] text-ink-muted whitespace-nowrap">{edu.period}</span>
-                <ChevronRight size={20} className="flex-shrink-0 text-[#c7c7cc]" aria-hidden="true" />
+                <ChevronRight size={20} className="row-chevron" aria-hidden="true" />
               </button>
             </motion.div>
           ))}
@@ -138,7 +138,7 @@ export default function Education() {
             aria-modal="true"
             aria-label={`${selected.school} — ${selected.degree}`}
           >
-            <div className="fixed inset-0 bg-black/30 supports-[backdrop-filter]:backdrop-blur-md" />
+            <div className="scrim" />
 
             <motion.div
               onClick={(e) => e.stopPropagation()}
@@ -159,7 +159,7 @@ export default function Education() {
                   <motion.span
                     layoutId={`edu-school-${selected.slug}`}
                     transition={SPRING}
-                    className="block text-2xl font-semibold tracking-tight text-ink leading-tight"
+                    className="block text-2xl font-medium tracking-[-0.025em] text-ink leading-tight"
                   >
                     {selected.school}
                   </motion.span>

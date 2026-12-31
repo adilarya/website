@@ -66,12 +66,12 @@ src/
 
 ## 🎨 Design System
 
-Apple-style, light only. Tokens live in `tailwind.config.js`, shared pieces in `src/index.css`.
+Dark and cinematic, dark only. Tokens live in `tailwind.config.js`, shared pieces in `src/index.css`.
 
-- Page `#f5f5f7`, cards and sheets `#ffffff`, text `#1d1d1f` / `#6e6e73`
-- Blue is for actions only: `#0071e3` buttons, `#0066cc` links
-- Type: San Francisco on Apple devices, Inter elsewhere, Geist Mono on `/terminal`
-- `.surface` + `.row` for grouped lists, `.sheet` for popups, `.chip` for tags
+- Page `#000000`, popups `#1a1a1a`, text `#ffffff` / `#c9ccd1` / `#9197a1`, hairlines `#27272a`
+- No accent color and no shadows; white is the only highlight, corners are 4–8px
+- Type: Instrument Sans everywhere, Geist Mono on `/terminal`
+- `.hero` for the full-bleed home photo, `.surface` + `.row-item` for ruled lists, `.sheet` for popups, `.chip` for tags
 
 ## 🗓️ Timeline Data
 

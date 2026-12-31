@@ -7,27 +7,27 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans:  ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'Inter', '"Helvetica Neue"', '"Segoe UI"', 'sans-serif'],
+        sans:  ['"Instrument Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
         mono:  ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        // Apple-style neutrals: light grey page, white cards, one blue for actions.
+        // Cinematic: black page, white text, cool greys. No accent color; the
+        // photo is the only image and white is the only highlight.
         paper: {
-          DEFAULT: '#f5f5f7', // page background
-          raised:  '#ffffff', // cards and sheets
-          sunk:    '#f5f5f7', // fills inside white cards (chips, inputs)
+          DEFAULT: '#000000', // page background
+          raised:  '#1a1a1a', // popups and the Terminal banner
+          sunk:    '#27272a', // fills inside popups (chips, inputs)
         },
         ink: {
-          DEFAULT: '#1d1d1f', // primary text
-          soft:    '#424245', // secondary text
-          muted:   '#6e6e73', // metadata / captions
+          DEFAULT: '#ffffff', // primary text
+          soft:    '#c9ccd1', // secondary text
+          muted:   '#9197a1', // metadata / captions
         },
-        // Actions and links only.
         accent: {
-          DEFAULT: '#0071e3', // filled buttons, focus
-          soft:    '#0066cc', // text links
+          DEFAULT: '#ffffff', // filled buttons, focus
+          soft:    '#ffffff', // text links (underlined)
         },
-        line: 'rgba(0, 0, 0, 0.1)',
+        line: '#27272a',
       },
       maxWidth: {
         measure: '38rem',

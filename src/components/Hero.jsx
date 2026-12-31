@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Github, Linkedin } from 'lucide-react'
-import Portrait from './Portrait'
 
 const rise = (delay = 0) => ({
   initial: { opacity: 0, y: 18 },
@@ -11,29 +10,43 @@ const rise = (delay = 0) => ({
 
 export default function Hero() {
   return (
-    <section className="px-6 pt-28 pb-16 md:pt-32 sm:pb-24">
-      <div className="mx-auto max-w-3xl text-center">
-        <motion.h1 {...rise(0.05)} className="display text-[3.5rem] sm:text-7xl lg:text-[6rem]">
+    <section className="hero">
+      <motion.div
+        className="hero-photo"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.1, ease: 'easeOut' }}
+      >
+        <img
+          src="/portrait.jpg"
+          alt="Adil Arya singing and playing acoustic guitar at a microphone"
+          width={1206}
+          height={1303}
+          decoding="async"
+        />
+      </motion.div>
+
+      <div className="hero-copy">
+        <motion.h1 {...rise(0.15)} className="hero-name">
           Adil Arya
         </motion.h1>
 
-        <motion.p {...rise(0.12)} className="mx-auto mt-4 max-w-2xl text-balance text-xl sm:text-2xl leading-snug tracking-tight text-ink-muted">
-          I work where <span className="font-semibold text-ink">creativity</span> meets{' '}
-          <span className="font-semibold text-ink">mathematics</span>: building <span className="whitespace-nowrap">multi-agent</span>{' '}
-          systems and training models from scratch.
+        <motion.p {...rise(0.22)} className="mt-7 max-w-[31rem] text-balance text-[19px] leading-snug text-[#e3e5e9]">
+          I work where creativity meets mathematics: building{' '}
+          <span className="whitespace-nowrap">multi-agent</span> systems and training models from scratch.
         </motion.p>
 
-        <motion.div {...rise(0.19)} className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
-          <Link to="/projects" className="btn-base btn-primary px-6 py-3 text-[17px]">
+        <motion.div {...rise(0.29)} className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <Link to="/projects" className="btn-base btn-primary px-4 py-2.5 text-[15px]">
             See my work
           </Link>
-          <div className="flex items-center gap-5 text-ink-muted">
+          <div className="flex items-center gap-4 text-ink-soft">
             <a
               href="https://github.com/adilarya"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="rounded-md p-1 hover:text-ink transition-colors"
+              className="p-1 transition-colors hover:text-white"
             >
               <Github size={22} strokeWidth={1.75} />
             </a>
@@ -42,15 +55,13 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="rounded-md p-1 hover:text-ink transition-colors"
+              className="p-1 transition-colors hover:text-white"
             >
               <Linkedin size={22} strokeWidth={1.75} />
             </a>
           </div>
         </motion.div>
       </div>
-
-      <Portrait />
     </section>
   )
 }

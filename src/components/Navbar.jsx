@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
@@ -14,50 +14,6 @@ const navLinks = [
 // Warm the Three.js chunk when the user hovers/focuses the Experience link, so
 // the 3D logos are usually ready by the time the page mounts.
 const prefetchLogo3D = () => { import('./Logo3D') }
-
-// Segmented control: grey track, white thumb that slides to the active tab.
-// On pages with no tab (home) the thumb fades out in place, and on the way back
-// it fades in at the new tab instead of sliding across from the old one.
-function Tabs({ pathname }) {
-  const active = navLinks.findIndex(l => l.to === pathname)
-  const prev = useRef(active)
-  const lastShown = useRef(Math.max(active, 0))
-  const slides = prev.current !== -1
-  const index = active === -1 ? lastShown.current : active
-
-  useEffect(() => {
-    prev.current = active
-    if (active !== -1) lastShown.current = active
-  }, [active])
-
-  return (
-    <div className="tabs">
-      <span
-        aria-hidden="true"
-        className="tabs-thumb"
-        style={{
-          transform: `translateX(${index * 100}%)`,
-          opacity: active === -1 ? 0 : 1,
-          transitionProperty: slides ? 'transform, opacity' : 'opacity',
-        }}
-      />
-      {navLinks.map(link => {
-        const has3D = link.to !== '/projects'
-        return (
-          <Link
-            key={link.to}
-            to={link.to}
-            aria-current={pathname === link.to ? 'page' : undefined}
-            onMouseEnter={has3D ? prefetchLogo3D : undefined}
-            onFocus={has3D ? prefetchLogo3D : undefined}
-          >
-            {link.label}
-          </Link>
-        )
-      })}
-    </div>
-  )
-}
 
 export default function Navbar() {
   const [contactOpen, setContactOpen] = useState(false)
@@ -84,21 +40,38 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Same tint as the page and no border, so it is invisible at the top and
-          only shows as frosted glass once content scrolls under it. */}
-      <nav data-fixed-bar className="nav-bar fixed top-0 left-0 right-0 z-50">
+      {/* Clear over the home photo; elsewhere it matches the page, so it only
+          shows once content scrolls under it. */}
+      <nav
+        data-fixed-bar
+        className={`fixed top-0 left-0 right-0 z-50 ${pathname === '/' && !menuOpen ? 'nav-bar-hero' : 'nav-bar'}`}
+      >
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-6 py-2.5 md:grid md:grid-cols-[1fr_auto_1fr] md:py-3">
           <Link to="/" onClick={() => setMenuOpen(false)} className="justify-self-start rounded-md">
             <span className="text-[19px] font-semibold tracking-[-0.02em] text-ink">Adil Arya</span>
           </Link>
 
-          <div className="hidden md:block">
-            <Tabs pathname={pathname} />
+          <div className="hidden items-center gap-9 md:flex">
+            {navLinks.map(link => {
+              const has3D = link.to !== '/projects'
+              return (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  aria-current={pathname === link.to ? 'page' : undefined}
+                  onMouseEnter={has3D ? prefetchLogo3D : undefined}
+                  onFocus={has3D ? prefetchLogo3D : undefined}
+                  className="nav-link"
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
           </div>
 
           <button
             onClick={() => setContactOpen(true)}
-            className="nav-pill hidden justify-self-end md:inline-flex"
+            className="btn-base btn-primary hidden h-9 justify-self-end px-3.5 text-sm md:inline-flex"
           >
             Get in touch
           </button>
@@ -107,7 +80,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen(open => !open)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
-            className="-mr-2.5 grid h-11 w-11 place-items-center rounded-full text-ink transition-colors active:bg-ink/5 md:hidden"
+            className="-mr-2.5 grid h-11 w-11 place-items-center text-ink transition-opacity active:opacity-60 md:hidden"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -135,7 +108,7 @@ export default function Navbar() {
                   to={link.to}
                   onClick={() => setMenuOpen(false)}
                   aria-current={pathname === link.to ? 'page' : undefined}
-                  className={`rounded-md py-2.5 text-[32px] font-semibold leading-tight tracking-[-0.03em] ${
+                  className={`rounded-md py-2.5 text-[40px] font-medium leading-tight tracking-[-0.04em] ${
                     pathname !== '/' && pathname !== link.to ? 'text-ink-muted' : 'text-ink'
                   }`}
                 >
@@ -144,7 +117,7 @@ export default function Navbar() {
               ))}
               <button
                 onClick={() => { setMenuOpen(false); setContactOpen(true) }}
-                className="nav-pill nav-pill-lg mt-8"
+                className="btn-base btn-primary mt-8 h-12 justify-center text-[17px]"
               >
                 Get in touch
               </button>

@@ -50,7 +50,7 @@ function Field({ label, children }) {
 
 const INPUT_BASE =
   'w-full bg-paper-sunk border px-4 py-2.5 text-[17px] text-ink ' +
-  'placeholder:text-ink-muted focus:outline-none focus:bg-white focus:ring-4 transition'
+  'placeholder:text-ink-muted focus:outline-none focus:ring-4 transition'
 
 export default function ContactModal({ open, onClose }) {
   const [form, setForm]     = useState(EMPTY)
@@ -96,6 +96,7 @@ export default function ContactModal({ open, onClose }) {
       if (cancelled || !widgetRef.current || !window.turnstile) return
       widgetIdRef.current = window.turnstile.render(widgetRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
+        theme: 'dark',
         callback: (token) => setCaptchaToken(token),
         'expired-callback': () => setCaptchaToken(''),
         'error-callback': () => setCaptchaToken(''),
@@ -115,7 +116,7 @@ export default function ContactModal({ open, onClose }) {
   }
 
   const cls = (field) =>
-    `${INPUT_BASE} rounded-xl ${errors[field] ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15' : 'border-transparent focus:border-accent focus:ring-accent/15'}`
+    `${INPUT_BASE} rounded ${errors[field] ? 'border-red-500 focus:border-red-500 focus:ring-red-500/15' : 'border-transparent focus:border-white focus:ring-white/15'}`
 
   // Update a field, and clear its red highlight as soon as the user types.
   const set = (k) => (e) => {
@@ -208,7 +209,7 @@ export default function ContactModal({ open, onClose }) {
           aria-label="Contact form"
         >
           {/* backdrop */}
-          <div className="fixed inset-0 bg-black/30 supports-[backdrop-filter]:backdrop-blur-md" />
+          <div className="scrim" />
 
           {/* panel */}
           <motion.div
@@ -293,7 +294,7 @@ export default function ContactModal({ open, onClose }) {
                   </Field>
 
                   {error && (
-                    <p className="text-[15px] text-red-600" role="alert">
+                    <p className="text-[15px] text-red-400" role="alert">
                       {error}
                     </p>
                   )}
